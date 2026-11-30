@@ -29,6 +29,7 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           cp -R js images audio app/src/main/assets/
+          find app/src/main/assets/js -name '*.js' -exec sed -i -E "s/(from[[:space:]]+['\"])(\\.{1,2}\\/[^'\"]+)(['\"])/\\1\\2.js\\3/g" {} +
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
